@@ -8,15 +8,14 @@ import { getHabitStreaks } from "../utils/streakUtils";
 import { unlockAchievement, incrementCompletions, decrementCompletions } from "../features/achievements/achievementSlice";
 
 function Habits() {
-    // Read habits from Redux store
+
     const habits = useSelector((state) => state.habits.habits);
     const completedByDate = useSelector((state) => state.dailyTracking.completedByDate);
     const totalCompletions = useSelector((state) => state.achievements.totalCompletions);
 
-    // Dispatch Redux actions
     const dispatch = useDispatch();
 
-    // Local state for the input field
+   
     const [habitName, setHabitName] = useState("");
     const [category, setCategory] = useState("Learning");
     const [frequency, setFrequency] = useState("Daily");
@@ -32,14 +31,13 @@ function Habits() {
 
     const todayCompletedHabits = completedByDate[todayKey] || [];
 
-    // Add a new habit
     const handleSubmitHabit = (e) => {
         e.preventDefault();
 
         if (!habitName.trim()) return;
 
         if (editingHabitId) {
-            // Update existing habit
+         
             dispatch(
                 editHabit({
                     id: editingHabitId,
@@ -53,7 +51,7 @@ function Habits() {
 
             setEditingHabitId(null);
         } else {
-            // Add new habit
+       
             const newHabit = {
                 id: crypto.randomUUID(),
                 name: habitName.trim(),
@@ -76,7 +74,7 @@ function Habits() {
             dispatch(addHabit(newHabit));
         }
 
-        // Clear the form
+  
         setHabitName("");
         setCategory("Learning");
         setFrequency("Daily");
@@ -85,7 +83,6 @@ function Habits() {
     const handleToggleCompletion = (habitId) => {
         const alreadyCompleted = todayCompletedHabits.includes(habitId);
 
-        // If already completed, allow unmarking without increasing the count
         if (alreadyCompleted) {
             dispatch(
                 toggleHabitCompletion({
@@ -99,7 +96,7 @@ function Habits() {
             return;
         }
 
-        // Prepare today's completion data
+
         const updatedCompletedByDate = {
             ...completedByDate,
             [todayKey]: [
@@ -108,13 +105,13 @@ function Habits() {
             ],
         };
 
-        // Calculate the streak after today's completion
+  
         const { currentStreak } = getHabitStreaks(
             habitId,
             updatedCompletedByDate
         );
 
-        // Mark the habit completed
+    
         dispatch(
             toggleHabitCompletion({
                 habitId,
@@ -122,10 +119,9 @@ function Habits() {
             })
         );
 
-        // Increase total completion count
+   
         dispatch(incrementCompletions());
 
-        // Unlock 30 Completions achievement
         if (totalCompletions + 1 >= 30) {
             dispatch(
                 unlockAchievement({
@@ -137,7 +133,7 @@ function Habits() {
             );
         }
 
-        // Unlock 7-Day Streak achievement
+   
         if (currentStreak >= 7) {
             dispatch(
                 unlockAchievement({
@@ -152,7 +148,7 @@ function Habits() {
     return (
         <div className="max-w-7xl mx-auto">
 
-            {/* Page heading */}
+     
             <div className="mb-8">
                 <p className="text-day-muted text-sm mb-2">
                     BUILD YOUR ROUTINE
@@ -167,13 +163,12 @@ function Habits() {
                 </p>
             </div>
 
-            {/* Add habit form */}
 
             <form
                 onSubmit={handleSubmitHabit}
                 className="bg-white p-6 rounded-2xl shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center"
             >
-                {/* Habit name */}
+           
                 <input
                     type="text"
                     value={habitName}
@@ -182,7 +177,7 @@ function Habits() {
                     className="w-full min-w-0 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-day-coral lg:col-span-1"
                 />
 
-                {/* Category */}
+             
                 <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
@@ -195,7 +190,7 @@ function Habits() {
                     <option value="Productivity">Productivity</option>
                 </select>
 
-                {/* Frequency */}
+              
                 <select
                     value={frequency}
                     onChange={(e) => setFrequency(e.target.value)}
@@ -205,7 +200,7 @@ function Habits() {
                     <option value="Weekly">Weekly</option>
                 </select>
 
-                {/* Submit button */}
+   
                 <button
                     type="submit"
                     className="w-full bg-day-coral text-white px-6 py-3 rounded-xl flex items-center justify-center gap-2 font-semibold hover:opacity-90 transition"
@@ -255,16 +250,15 @@ function Habits() {
                                             {habit.category} • {habit.frequency}
                                         </p>
 
-                                        {/* Streak information */}
+    
                                         <div className="flex flex-wrap gap-4 mt-3 text-sm">
 
-                                            {/* Current Streak */}
                                             <p className="font-semibold text-orange-600 text-sm">
                                                 🔥 Current Streak: {currentStreak}{" "}
                                                 {currentStreak === 1 ? "day" : "days"}
                                             </p>
 
-                                            {/* Longest Streak */}
+                                         
                                             <p className="font-semibold text-yellow-700 text-sm">
                                                 🏆 Longest Streak: {longestStreak}{" "}
                                                 {longestStreak === 1 ? "day" : "days"}
@@ -274,7 +268,7 @@ function Habits() {
                                     </div>
 
 
-                                    {/* Action buttons */}
+                                  
                                     <div className="flex items-center gap-2 flex-nowrap shrink-0">
                                         <button
                                             type="button"

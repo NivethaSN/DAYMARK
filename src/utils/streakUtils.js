@@ -1,5 +1,3 @@
-
-// Convert a Date into YYYY-MM-DD format using local date
 const formatDate = (date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -8,9 +6,7 @@ const formatDate = (date) => {
   return `${year}-${month}-${day}`;
 };
 
-// Calculate current and longest streak for one habit
 export const getHabitStreaks = (habitId, completedByDate) => {
-  // Find all dates on which this habit was completed
   const completedDates = Object.entries(completedByDate)
     .filter(([date, habitIds]) => habitIds.includes(habitId))
     .map(([date]) => date)
@@ -25,7 +21,6 @@ export const getHabitStreaks = (habitId, completedByDate) => {
 
   const completedSet = new Set(completedDates);
 
-  // Calculate longest streak
   let longestStreak = 0;
   let runningStreak = 0;
   let previousDate = null;
@@ -47,11 +42,9 @@ export const getHabitStreaks = (habitId, completedByDate) => {
     previousDate = currentDate;
   });
 
-  // Calculate current streak
   const today = new Date();
   const todayKey = formatDate(today);
 
-  // If not completed today, check whether yesterday was completed
   const startingDate = new Date(today);
   
   if (!completedSet.has(todayKey)) {

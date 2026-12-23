@@ -62,7 +62,6 @@ function Dashboard() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      {/* Header */}
       <div className="flex justify-between items-center mb-10">
         <div>
           <p className="text-day-muted text-sm mb-2">
@@ -102,10 +101,8 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Dashboard Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-        {/* Welcome Card */}
         <div className="bg-day-navy text-white rounded-3xl p-8 flex flex-col justify-center min-h-[280px]">
           <p className="text-slate-300 text-sm">
             YOUR DAY STARTS HERE
@@ -127,7 +124,6 @@ function Dashboard() {
           </button>
         </div>
 
-        {/* Daily Goal Progress */}
         <div className="bg-white rounded-3xl p-8 shadow-sm flex flex-col justify-center min-h-[280px]">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-day-lavender p-3 rounded-xl">
@@ -146,7 +142,7 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center justify-center gap-8 flex-wrap">
-            {/* Circular Progress */}
+         
             <div className="relative w-36 h-36">
               <svg
                 viewBox="0 0 120 120"
@@ -186,7 +182,6 @@ function Dashboard() {
               </div>
             </div>
 
-            {/* Completion Details */}
             <div className="space-y-4">
               <div>
                 <p className="text-3xl font-bold text-day-navy">

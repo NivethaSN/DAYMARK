@@ -150,7 +150,6 @@ export const loginUser = (user) => (dispatch) => {
   });
 };
 
-// Update profile and preserve the user's existing data
 export const updateUserProfile = ({ name, email }) => (
   dispatch,
   getState
@@ -196,14 +195,12 @@ export const updateUserProfile = ({ name, email }) => (
       };
     }
 
-    // Preserve the existing password
     const updatedAccount = {
       ...users[accountIndex],
       name: name.trim(),
       email: newEmail,
     };
 
-    // Move existing user data to the new email storage keys
     const dataTypes = [
       ["habits", []],
       ["dailyTracking", {}],
@@ -228,7 +225,7 @@ export const updateUserProfile = ({ name, email }) => (
       JSON.stringify(users)
     );
 
-    // Update the active Redux profile
+
     dispatch(
       updateProfile({
         name: name.trim(),

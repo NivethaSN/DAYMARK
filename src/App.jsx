@@ -15,11 +15,11 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Authentication Routes */}
+        
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Protected Dashboard Routes */}
+     
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<Dashboard />} />

@@ -22,19 +22,19 @@ function Progress() {
     (state) => state.achievements.totalCompletions
   );
 
-  // Calculate today's date
+
   const today = new Date();
   const todayKey = formatDate(today);
 
   const todayCompleted = completedByDate[todayKey] || [];
 
-  // Calculate today's completion percentage
+
   const todayPercentage =
     habits.length > 0
       ? Math.round((todayCompleted.length / habits.length) * 100)
       : 0;
 
-  // Calculate streak information for every habit
+ 
   const streakData = habits.map((habit) => {
     const streaks = getHabitStreaks(
       habit.id,
@@ -57,7 +57,6 @@ function Progress() {
     ...streakData.map((habit) => habit.longestStreak)
   );
 
-  // Prepare the last seven days
   const weeklyData = [];
 
   for (let i = 6; i >= 0; i--) {
@@ -97,7 +96,7 @@ function Progress() {
   return (
     <div className="max-w-6xl mx-auto">
 
-      {/* Page Heading */}
+   
       <div className="mb-8">
         <p className="text-day-muted text-sm font-semibold tracking-widest">
           YOUR JOURNEY
@@ -112,7 +111,7 @@ function Progress() {
         </p>
       </div>
 
-      {/* Statistics Cards */}
+    
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
 
         <motion.div
@@ -192,7 +191,7 @@ function Progress() {
 
       </div>
 
-      {/* Today's Progress */}
+    
       <div className="bg-white rounded-3xl p-7 shadow-sm mb-8">
 
         <h2 className="text-xl font-bold">
@@ -222,7 +221,6 @@ function Progress() {
 
       </div>
 
-      {/* Weekly Activity */}
       <div className="bg-white rounded-3xl p-7 shadow-sm mb-8">
 
         <h2 className="text-xl font-bold">
@@ -294,7 +292,6 @@ function Progress() {
 
       </div>
 
-      {/* Streak Details */}
       <div className="bg-day-navy text-white rounded-3xl p-7">
 
         <h2 className="text-xl font-bold">

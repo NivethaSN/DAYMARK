@@ -44,7 +44,6 @@ function Achievements() {
   return (
     <div className="max-w-6xl mx-auto">
 
-      {/* Page Heading */}
       <div className="mb-8">
         <p className="text-day-muted text-sm font-semibold tracking-widest">
           YOUR MILESTONES
@@ -59,7 +58,6 @@ function Achievements() {
         </p>
       </div>
 
-      {/* Achievement Summary */}
       <div className="bg-day-navy text-white rounded-3xl p-7 mb-8">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
@@ -103,7 +101,6 @@ function Achievements() {
         </div>
       </div>
 
-      {/* Achievement Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         {milestones.map((milestone, index) => {
