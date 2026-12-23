@@ -1,0 +1,28 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-day-navy: #252B42;
+  --color-day-cream: #FAF8F2;
+  --color-day-coral: #FF806B;
+  --color-day-mint: #BCE5D0;
+  --color-day-lavender: #DCD2F5;
+  --color-day-yellow: #F7D77E;
+  --color-day-text: #303345;
+  --color-day-muted: #898B99;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF8F2;
+  color: #303345;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
